@@ -1,72 +1,120 @@
-# TaskFlow – Smart Task Management System
+# TaskFlow – MERN Task Management Application
 
-A MERN stack task manager with account registration/login, private task CRUD, status and priority filters, search, due dates and dashboard statistics.
+A full-stack task management application built using the MERN stack, designed to help users organize, track, and manage their daily tasks efficiently.
 
-## Stack
-- React 18 + Vite, React Router, Axios, Lucide
-- Node.js + Express REST API
-- MongoDB + Mongoose
-- JWT authentication and bcrypt password hashing
+## Overview
 
-## Architecture
-React browser client → Axios REST requests → Express routes → authentication middleware → Mongoose models → MongoDB.
+TaskFlow provides an intuitive dashboard where users can create tasks, set priorities, assign due dates, track progress, and manage their workload.
 
-## Requirements
-Node.js 18+, npm, and MongoDB Community Server or a MongoDB Atlas cluster.
+## Technology Stack
 
-## Setup
-1. Install dependencies from the repository root:
-   ```bash
-   npm install
-   npm run install:all
-   ```
-2. Copy `backend/.env.example` to `backend/.env`.
-3. Set `MONGO_URI` to your local MongoDB URI or Atlas connection string.
-4. Replace `JWT_SECRET` with a long random secret. Never commit `.env`.
-5. Start MongoDB if using a local database.
-6. Run both applications from the root:
-   ```bash
-   npm run dev
-   ```
-7. Open http://localhost:5173. The API runs on http://localhost:5000.
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| API | REST API |
 
-## API
-| Method | Endpoint | Purpose |
+## Features
+
+- User registration and login
+- Secure password hashing
+- JWT-based authentication
+- Create, view, update, and delete tasks
+- Task priority management
+- Task status tracking
+- Search and filter functionality
+- Due dates and overdue task tracking
+- Dashboard with task statistics
+- Responsive user interface
+
+## Project Structure
+
+```text
+TaskFlow/
+├── backend/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env.example
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   ├── index.html
+│   └── vite.config.js
+├── package.json
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js
+- MongoDB
+- npm
+
+### Steps
+
+1. Clone the repository:
+
+   `git clone https://github.com/balaji123-code/TaskFlow-MERN.git`
+
+2. Navigate to the project directory:
+
+   `cd TaskFlow`
+
+3. Install dependencies:
+
+   `npm install`
+
+   `npm run install:all`
+
+4. Configure environment variables using `backend/.env.example`.
+
+5. Start the development servers:
+
+   `npm run dev`
+
+6. Open the frontend at `http://localhost:5173`.
+
+## API Overview
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Sign in |
-| GET | `/api/auth/me` | Current account |
-| GET | `/api/tasks` | List own tasks; supports `search`, `status`, `priority` |
-| GET | `/api/tasks/stats` | Dashboard counts |
-| POST | `/api/tasks` | Create task |
-| PUT | `/api/tasks/:id` | Update own task |
-| DELETE | `/api/tasks/:id` | Delete own task |
-| GET | `/api/health` | API health check |
+| POST | /api/auth/register | Register a user |
+| POST | /api/auth/login | Authenticate a user |
+| GET | /api/tasks | Retrieve user tasks |
+| POST | /api/tasks | Create a task |
+| PUT | /api/tasks/:id | Update a task |
+| DELETE | /api/tasks/:id | Delete a task |
 
-All task endpoints require `Authorization: Bearer <JWT>`. Task queries and mutations are scoped to the authenticated user.
+## Security
 
-## Testing checklist
-- Register a new account and sign in.
-- Try invalid email/password and short password.
-- Create, edit and delete tasks.
-- Search and filter tasks by status and priority.
-- Verify dashboard counts update.
-- Register a second account and confirm it cannot see the first account's tasks.
-- Check `/api/health`.
+- Password hashing using bcrypt
+- JWT-based authentication
+- Protected task routes
+- User-specific task access
+- Express security middleware
 
-Run backend test command with `npm test --prefix backend` (additional automated integration tests should be added before production use).
+## Testing Status
 
-## Code0 development record
-Complete this section with 3–5 real Code0 sessions. For each, record the prompt/task, what Code0 suggested, what you independently checked, and the resulting change. Do not claim activities that were not performed.
+The project has not yet been locally executed or functionally tested. Testing and verification remain pending.
 
-## Screenshots / demo
-Add genuine screenshots of the running app here before submission.
+## Future Enhancements
 
-## Known limitations
-- Access token is stored in browser localStorage; production deployments should consider secure, HttpOnly cookies and CSRF protections.
-- No password reset, email verification, team sharing, pagination or deployment configuration.
-- Automated integration test coverage is not yet included.
-- This starter has not been independently run against your local MongoDB environment; complete the setup and testing checklist before submission.
+- Automated testing
+- Password reset functionality
+- Email notifications
+- Pagination
+- Cloud deployment
 
-## Security note
-Set a unique, strong JWT secret and use a restricted database user for hosted MongoDB. Never publish credentials.
+## Code0 Development Record
+
+Document actual Code0 extension usage, prompts, generated changes, and screenshots here after performing the corresponding activities.
+
+---
+
+**Project:** TaskFlow – MERN Task Management Application  
+**Repository:** https://github.com/balaji123-code/TaskFlow-MERN 
